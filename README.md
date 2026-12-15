@@ -10,10 +10,10 @@
 
 ## ナモカジのストアボタン
 
-`namokaji/index.html` のストアボタンは、正式な App Store URL を入手するまで `href` を付けず、`aria-disabled="true"` の「App Store で近日公開」を維持します。空の URL や仮の URL へ遷移させません。
+`namokaji/index.html` のストアボタンは、正式な App Store URL を入手するまで `href` を付けず、`role="link"`・`aria-disabled="true"` の「App Store で近日公開」を維持します。空の URL や仮の URL へ遷移させません。
 
 Project の申請・公開作業で公開版に切り替えるとき:
 
-1. 正式な App Store URL を入手し、`namokaji/index.html` のストアボタンに同じ URL を `href` として設定し、`aria-disabled="true"` を外す。
+1. 正式な App Store URL を入手し、`namokaji/index.html` のストアボタンに同じ URL を `href` として設定し、`aria-disabled="true"` と `role="link"` を外す。
 2. 公開後の iPhone 実機 Safari で 53（紹介ページ）と 54（カード表示）の両方を開き、それぞれのストアボタンから正式なページへ到達できることを確認する。
 3. 確認した URL、端末、日付、結果を Project の申請・公開作業に記録する。

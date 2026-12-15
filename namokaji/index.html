@@ -42,19 +42,19 @@
       <h2 id="choices-title" class="trialhead">今日、これやった？</h2>
       <ul class="choices" aria-labelledby="choices-title">
         <li>
-          <button type="button" class="webchoice" data-example="bin">
+          <button type="button" class="webchoice" data-example="bin" disabled>
             <span>ごみ箱に次の袋をかける</span>
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
           </button>
         </li>
         <li>
-          <button type="button" class="webchoice" data-example="tea">
+          <button type="button" class="webchoice" data-example="tea" disabled>
             <span>麦茶をもう一本作る</span>
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
           </button>
         </li>
         <li>
-          <button type="button" class="webchoice" data-example="bottle">
+          <button type="button" class="webchoice" data-example="bottle" disabled>
             <span>シャンプーを逆さに立てる</span>
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
           </button>
@@ -68,11 +68,13 @@
       <div class="trial-card-wrap">
         <article class="card" id="trial-card" data-example="bin">
           <div class="paperinside">
-            <div class="datebar"><span>12月15日 火曜日</span><span>2026年</span></div>
+            <div class="datebar" hidden><span class="date-day"></span><span class="date-year"></span></div>
             <div class="printcontent">
-              <picture class="card-art">
-                <img id="trial-art" src="art/light/bin.svg" alt="" width="160" height="160">
-              </picture>
+              <div class="card-art" id="trial-art" hidden>
+                <img data-example="bin" src="art/light/bin.svg" alt="" width="160" height="160" hidden>
+                <img data-example="tea" src="art/light/tea.svg" alt="" width="160" height="160" hidden>
+                <img data-example="bottle" src="art/light/bottle.svg" alt="" width="160" height="160" hidden>
+              </div>
               <div class="paperletters">
                 <strong id="trial-phrase">ごみ箱に
 次の袋をかけた。</strong>
@@ -100,12 +102,12 @@
     <div class="store-wrap">
       <!--
         公開切替メモ: 正式な App Store URL を入手するまで href を付けず、
-        aria-disabled="true" の「近日公開」を維持する。空の URL には遷移させない。
-        切り替え時は href に正式 URL を入れて aria-disabled を外し、公開作業の担当が
+        role="link"・aria-disabled="true" の「近日公開」を維持する。空の URL には遷移させない。
+        切り替え時は href に正式 URL を入れて aria-disabled と role="link" を外し、公開作業の担当が
         iPhone 実機の Safari で 53（紹介）と 54（カード）の両方から
         ストアへ到達できることを確認して、Project の申請・公開作業に記録する。
       -->
-      <a class="store" aria-disabled="true">App Store で近日公開</a>
+      <a class="store" role="link" aria-disabled="true">App Store で近日公開</a>
     </div>
   </main>
   <footer class="site-footer">
