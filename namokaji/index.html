@@ -3,39 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>名もなき家事</title>
-  <meta name="description" content="名前のない家事を、写真と自分なりの呼び名で記録して、カードにしてシェアできる iPhone アプリ。">
-  <meta property="og:title" content="名もなき家事">
+  <title>ナモカジ｜名前のない家事に、名前をつける。</title>
+  <meta name="description" content="名前のない家事に、名前をつける iPhone アプリ「ナモカジ」。ごみ箱・麦茶・シャンプーの3例から選んで、アプリを入れる前にカードの一枚を試せます。">
+  <meta property="og:title" content="ナモカジ">
   <meta property="og:description" content="名前のない家事に、名前をつける。">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#272622" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <main>
-    <img class="icon" src="icon.png" alt="" width="88" height="88">
-    <h1>名もなき家事</h1>
-    <p class="lead">名前のない家事に、名前をつける。</p>
-    <!-- App Store で公開したら href にストアの URL を入れ、aria-disabled を外す -->
-    <a class="store" aria-disabled="true">App Store で近日公開</a>
+<body class="site-page">
+  <main class="page">
+    <header class="topbar">
+      <span class="brand">
+        <svg class="logo" aria-hidden="true" viewBox="190 160 640 740" xmlns="http://www.w3.org/2000/svg">
+          <g transform="rotate(3.5 512 532)">
+            <path fill-rule="evenodd" fill="currentColor" d="M 252 194 H 772 Q 796 194 796 218 V 846 Q 796 870 772 870 H 252 Q 228 870 228 846 V 218 Q 228 194 252 194 Z M 264 218 H 760 Q 772 218 772 230 V 834 Q 772 846 760 846 H 264 Q 252 846 252 834 V 230 Q 252 218 264 218 Z"/>
+            <path fill-rule="evenodd" fill="currentColor" d="M 292 248 H 732 Q 744 248 744 260 V 650 Q 744 662 732 662 H 292 Q 280 662 280 650 V 260 Q 280 248 292 248 Z M 512 286 C 512 286 585 384 585 430 A 73 73 0 1 1 439 430 C 439 384 512 286 512 286 Z M 370 581 A 142 47 0 1 1 654 581 A 142 47 0 1 1 370 581 Z M 394 581 A 118 23 0 1 1 630 581 A 118 23 0 1 1 394 581 Z"/>
+            <path d="M 298 770 C 322 726 354 728 372 766 C 388 800 424 734 456 762 C 486 786 526 744 568 760 C 600 772 628 752 656 756" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <span>ナモカジ</span>
+      </span>
+    </header>
 
-    <div class="stage">
-      <img src="home.png" alt="家事帖の画面。シャンプー逆立ち、麦茶ラスト2センチなどの呼び名と回数が並ぶ" width="780" height="1688">
+    <section id="landing" class="screen landing" aria-labelledby="landing-title">
+      <h1 id="landing-title" class="webintro">ごみを出した。<br>次の袋も、かけた。<br><span>それも、家事。<svg class="mark" aria-hidden="true" viewBox="0 0 206 11" preserveAspectRatio="none"><path d="M2 8Q63 1 203 4.5Q178 5 164 9" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round"/></svg></span></h1>
+
+      <div class="webpic">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="art/dark/cluster.svg">
+          <img src="art/light/cluster.svg" alt="" width="264" height="160">
+        </picture>
+      </div>
+
+      <h2 id="choices-title" class="trialhead">今日、これやった？</h2>
+      <ul class="choices" aria-labelledby="choices-title">
+        <li>
+          <button type="button" class="webchoice" data-example="bin" disabled>
+            <span>ごみ箱に次の袋をかける</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="webchoice" data-example="tea" disabled>
+            <span>麦茶をもう一本作る</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="webchoice" data-example="bottle" disabled>
+            <span>シャンプーを逆さに立てる</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </button>
+        </li>
+      </ul>
+      <noscript><p class="noscript">カードの体験には JavaScript が必要です。紹介文とお問い合わせ・プライバシーポリシーはこのまま読めます。</p></noscript>
+    </section>
+
+    <section id="trial" class="screen trial" aria-labelledby="trial-title" hidden>
+      <h1 id="trial-title" class="trial-title" tabindex="-1">それも、家事。</h1>
+      <div class="trial-card-wrap">
+        <article class="card" id="trial-card" data-example="bin">
+          <div class="paperinside">
+            <div class="datebar" hidden><span class="date-day"></span><span class="date-year"></span></div>
+            <div class="printcontent">
+              <div class="card-art" id="trial-art" hidden>
+                <img data-example="bin" src="art/light/bin.svg" alt="" width="160" height="160" hidden>
+                <img data-example="tea" src="art/light/tea.svg" alt="" width="160" height="160" hidden>
+                <img data-example="bottle" src="art/light/bottle.svg" alt="" width="160" height="160" hidden>
+              </div>
+              <div class="paperletters">
+                <strong id="trial-phrase">ごみ箱に
+次の袋をかけた。</strong>
+              </div>
+            </div>
+            <div class="byline">
+              <svg class="logo" aria-hidden="true" viewBox="190 160 640 740" xmlns="http://www.w3.org/2000/svg">
+                <g transform="rotate(3.5 512 532)">
+                  <path fill-rule="evenodd" fill="currentColor" d="M 252 194 H 772 Q 796 194 796 218 V 846 Q 796 870 772 870 H 252 Q 228 870 228 846 V 218 Q 228 194 252 194 Z M 264 218 H 760 Q 772 218 772 230 V 834 Q 772 846 760 846 H 264 Q 252 846 252 834 V 230 Q 252 218 264 218 Z"/>
+                  <path fill-rule="evenodd" fill="currentColor" d="M 292 248 H 732 Q 744 248 744 260 V 650 Q 744 662 732 662 H 292 Q 280 662 280 650 V 260 Q 280 248 292 248 Z M 512 286 C 512 286 585 384 585 430 A 73 73 0 1 1 439 430 C 439 384 512 286 512 286 Z M 370 581 A 142 47 0 1 1 654 581 A 142 47 0 1 1 370 581 Z M 394 581 A 118 23 0 1 1 630 581 A 118 23 0 1 1 394 581 Z"/>
+                  <path d="M 298 770 C 322 726 354 728 372 766 C 388 800 424 734 456 762 C 486 786 526 744 568 760 C 600 772 628 752 656 756" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </svg>
+              <span class="wordmark">ナモカジ</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <button type="button" class="again" id="try-again">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9a8.5 8.5 0 1 0 .3 5M15 9h5V4"/></svg>
+        <span>別の家事で試す</span>
+      </button>
+    </section>
+
+    <div class="store-wrap">
+      <!--
+        公開切替メモ: 正式な App Store URL を入手するまで href を付けず、
+        role="link"・aria-disabled="true" の「近日公開」を維持する。空の URL には遷移させない。
+        切り替え時は href に正式 URL を入れて aria-disabled と role="link" を外し、公開作業の担当が
+        iPhone 実機の Safari で 53（紹介）と 54（カード）の両方から
+        ストアへ到達できることを確認して、Project の申請・公開作業に記録する。
+      -->
+      <a class="store" role="link" aria-disabled="true">App Store で近日公開</a>
     </div>
-
-    <ul class="points">
-      <li><strong>写真と呼び名で残す</strong><span>シャンプーを逆さに立てる、麦茶を最後の2センチで作り足す。そんな家事を、その場の写真と自分の言葉で記録します。</span></li>
-      <li><strong>やったら +1</strong><span>2回目からは一覧の + を押すだけ。ノルマも通知もありません。</span></li>
-      <li><strong>カードにしてシェア</strong><span>写真と呼び名を1枚のカードにして、X や Instagram に投稿できます。</span></li>
-      <li><strong>記録は iPhone の中だけ</strong><span>アカウント登録は不要です。写真も記録も外部に送りません。</span></li>
-    </ul>
   </main>
-  <footer>
+  <footer class="site-footer">
     <a href="privacy.html">プライバシーポリシー</a>
     <a href="contact.html">お問い合わせ</a>
-    <span>© 2026 名もなき家事</span>
+    <span>© 2026 ナモカジ</span>
   </footer>
+  <script src="try.js" defer></script>
 </body>
 </html>
